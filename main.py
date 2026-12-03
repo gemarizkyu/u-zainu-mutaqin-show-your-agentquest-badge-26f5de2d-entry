@@ -41,6 +41,7 @@ AMBER = (245, 158, 11)
 GREEN = (34, 197, 94)
 
 
+# Note: badge tile colours are read from profile.json via hexcol().
 def hexcol(s):
     s = s.lstrip("#")
     return (int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16))
@@ -151,6 +152,7 @@ def wrap(font, text, max_w, tracking=0):
     return lines
 
 
+# PNG encoder: fixed zlib level 9 keeps repeated runs byte-identical.
 def png_bytes(cv):
     raw = bytearray()
     stride = cv.w * 3
